@@ -1,47 +1,51 @@
-#  firebase_auth_app
+platform :ios, '12.0'
+```
 
-A Flutter-based **Firebase Authentication App** built during my **Flutter Internship at DevelopersHub Corporation©**.
+### 3. **Enable Email/Password Authentication:**
+1. Go to Firebase Console → Authentication
+2. Click "Get Started"
+3. Enable "Email/Password" sign-in method
 
----
+## 🎯 **Features Included:**
 
-## 📌 Internship Week 5 Highlight
+### **Authentication:**
+- ✅ **Login** with email & password
+- ✅ **Register** new users
+- ✅ **Logout** functionality
+- ✅ **Forgot Password** (password reset email)
+- ✅ **Auto-login** (persistent authentication)
+- ✅ **Form validation**
+- ✅ **Error handling** with user-friendly messages
 
-In Week 5 of my internship, I developed a fully functional authentication flow inspired by modern apps like **Instagram** and **Facebook**.
+### **Bloc Pattern:**
+- ✅ **AuthBloc** - Handles all authentication logic
+- ✅ **Events**: CheckAuthStatus, Login, Register, Logout, ResetPassword
+- ✅ **States**: AuthInitial, AuthLoading, Authenticated, Unauthenticated, AuthError, PasswordResetSent
+- ✅ **Clean separation** of business logic and UI
 
-### ✅ Key Features
-- **Email & Password Login / Signup**
-- **Firebase Firestore Integration**
-- **User Profile Page with Real-time Data**
-- **Responsive & Clean UI using Flutter**
-- **Coming Soon**: State Management with **Provider**
+### **UI Features:**
+- 🎨 Beautiful gradient backgrounds
+- 💳 Card-based forms
+- 👁️ Password visibility toggle
+- ⚡ Loading indicators
+- 🔔 SnackBar notifications
+- ✨ Smooth transitions
+- 📱 Responsive design
 
----
-
-## 📱 Screens
-
-> Login | Signup | Profile Page  
-> *(Real-time Data powered by Firebase Firestore)*
-
-![p2](https://github.com/user-attachments/assets/559a5f88-55bd-4add-9eac-a78d108c611e)
-![p3](https://github.com/user-attachments/assets/1a2886f6-ed4c-4547-9723-2155530e49e5)
-![week 5 p1](https://github.com/user-attachments/assets/8afe5091-4452-4e6b-afe0-d3a2d8768e33)
-
----
-
-## 📂 Tech Stack
-- **Flutter**
-- **Dart**
-- **Firebase Auth**
-- **Firebase Firestore**
-- **Flutter Widgets**
-- **Material Design**
-
----
-
-## 💡 Getting Started
-
-To run the project locally:
-
-```bash
-flutter pub get
-flutter run
+## 🔄 **App Flow:**
+```
+App Start
+   ↓
+Check Auth Status (AuthBloc)
+   ↓
+User Logged In? → YES → Home Page
+   ↓              
+  NO
+   ↓
+Login Page ←→ Register Page
+   ↓
+Login/Register Success
+   ↓
+Home Page (with user info)
+   ↓
+Logout → Login Page
